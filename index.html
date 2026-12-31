@@ -101,6 +101,13 @@ html[lang=en] .en{display:none}
 #app>.search-panel:first-child{margin:0 0 16px}
 #app>.search-panel:first-child::before{display:none}
 .search-panel .row>*{min-height:36px;font-size:14px}
+
+/* ==== شريط التقرير السريع (سطر واحد) ==== */
+.quick-report-bar{width:100%;max-width:960px;display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:8px 12px;margin-bottom:16px;box-shadow:var(--s1)}
+.quick-report-bar label{font-size:12px;font-weight:700;color:var(--tx2);white-space:nowrap}
+.quick-report-bar select{flex:1;min-width:0;padding:7px 10px;font-size:13px;font-weight:600;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--sf);color:var(--tx);font-family:inherit}
+.quick-report-bar button{padding:7px 16px;font-size:13px;font-weight:600;border:none;border-radius:var(--rs);background:var(--ac);color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.quick-report-bar button:hover{background:var(--ach)}
 </style>
 </head>
 <body>
@@ -118,6 +125,21 @@ html[lang=en] .en{display:none}
 </div>
 <div class="auth" id="auth"></div>
 </header>
+
+<!-- شريط التقرير السريع -->
+<div class="quick-report-bar">
+  <label for="qr">نوع التقرير</label>
+  <select id="qr" onchange="runQuickReport(this.value)">
+    <option value="">-- اختر التقرير --</option>
+    <option value="activeProjects">المشاريع قيد التنفيذ</option>
+    <option value="doneWorks">الأعمال المنفذة</option>
+    <option value="remaining">النسبة المتبقية</option>
+    <option value="warehouseInv">جرد المستودع</option>
+    <option value="kitchenInv">جرد المطبخ</option>
+  </select>
+  <button onclick="runQuickReport($('#qr').value)">عرض</button>
+</div>
+
 <main id="app"></main>
 <div class="spacer"></div>
 <footer class="page-footer">
@@ -345,7 +367,7 @@ function list(k){
  const data=rows(k).map(r=>k==='works'?{...r,...workCalc(r)}:r).filter(r=>!query||Object.values(r).join(' ').includes(query))
   .filter(r=>Object.entries(filters).every(([f,v])=>!v||(f==='building'?String(r[f]||'').includes(v):String(r[f])===v)));
  return table([...fs.map(f=>f.l),''],data.map(r=>[
-  ...fs.map(f=>f.money||/amount|budget|Wage|Price|Price|paid|penalty|cost$|otherCosts|^advances$|pricePerMeter/.test(f.k)?money(r[f.k]):esc(r[f.k]??'')),
+  ...fs.map(f=>f.money||/amount|budget|Wage|Price|paid|penalty|cost$|otherCosts|^advances$|pricePerMeter/.test(f.k)?money(r[f.k]):esc(r[f.k]??'')),
   k==='finance.cash'&&r.ref?'قيد تلقائي':`<button class="edit" onclick="edit('${k}','${esc(r.id)}')">تعديل</button> <button class="del" onclick="remove('${k}','${esc(r.id)}')">حذف</button>`]));
 }
 function summary(k){
@@ -444,6 +466,49 @@ const REPORTS={
  'المصاريف الشهرية':()=>{const m={};journal().filter(e=>isExpense(e.dr)).forEach(e=>{const k=e.date.slice(0,7)||'بلا تاريخ';m[k]=(m[k]||0)+e.amt});return table(['الشهر','المصاريف'],Object.entries(m).sort().reverse().map(([k,v])=>[esc(k),money(v)]))},
  'ملاحظات المهندسين':()=>table(['المهندس','الشركة','المشروع','الملاحظات'],DB.company_payments.filter(r=>r.engineer&&r.notes).map(r=>[r.engineer,r.company,r.project,r.notes].map(esc)))
 };
+
+/* ===== التقارير السريعة (الشريط العلوي) ===== */
+const kitchenStock=()=>DB.kitchen.map(r=>({...r,store:'مستودع المطبخ'}));
+function reportActiveProjects(){
+ const a=DB.projects.filter(p=>p.status==='قيد التنفيذ');
+ return header('المشاريع قيد التنفيذ')+cards([['عدد المشاريع',a.length],['إجمالي الميزانيات',money(a.reduce((s,p)=>s+num(p.budget),0))]])
+ +table(['اسم المشروع','الموقع','الميزانية','ملاحظات'],a.map(p=>[esc(p.name),esc(p.location),money(p.budget),esc(p.notes)]));
+}
+function reportDoneWorks(){
+ const a=DB.works.filter(w=>w.deliveredOn||num(w.progress)>=100);
+ return header('الأعمال المنفذة')+cards([['عدد الأعمال المنفذة',a.length],['إجمالي قيمة الأعمال',money(a.reduce((s,w)=>s+workCalc(w).value,0))]])
+ +table(['المشروع','العمل','الموقع','المساحة','سعر المتر','قيمة العمل','التسليم الفعلي'],a.map(w=>[esc(w.project),esc(w.workType),esc(w.location),num(w.area),money(w.pricePerMeter),money(workCalc(w).value),esc(w.deliveredOn||'-')]));
+}
+function reportRemaining(){
+ const a=remainRows();
+ return header('النسبة المتبقية')+`<div class="sheet">`+table(REMAIN,a.map(r=>r.map((v,i)=>i===3||i===5?money(v):i===4||i===6?v+'%':esc(v))))+'</div>'
+ +cards([['إجمالي المبلغ المستلم',money(a.reduce((t,r)=>t+r[5],0))]])+'<button class="secondary" onclick="excel()">↑ تصدير إلى Excel</button>';
+}
+function reportWarehouse(){
+ const a=stores();
+ return header('جرد المستودع')+cards([['عدد المواد',a.length],['قيمة المخزون',money(a.reduce((s,r)=>s+num(r.quantity)*num(r.unitPrice),0))]])
+ +stockTable(a);
+}
+function reportKitchen(){
+ const a=kitchenStock();
+ return header('جرد المطبخ')+cards([['عدد الأصناف',a.length],['قيمة المخزون',money(a.reduce((s,r)=>s+num(r.quantity)*num(r.cost),0))]])
+ +table(['الصنف','الكمية','كلفة الشراء','القيمة','ملاحظات'],a.map(r=>[esc(r.name),num(r.quantity),money(r.cost),money(num(r.quantity)*num(r.cost)),esc(r.notes)]));
+}
+const QUICK_REPORTS={
+ activeProjects:reportActiveProjects,
+ doneWorks:reportDoneWorks,
+ remaining:reportRemaining,
+ warehouseInv:reportWarehouse,
+ kitchenInv:reportKitchen
+};
+function runQuickReport(val){
+ if(!val)return;
+ const fn=QUICK_REPORTS[val];
+ if(!fn)return;
+ closePay();
+ $('#app').innerHTML=fn();
+ window.scrollTo(0,0);
+}
 
 /* النسخ الاحتياطي */
 function download(data,name){

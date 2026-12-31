@@ -13,7 +13,7 @@ body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg)
 #app{width:100%;max-width:960px}
 .menu,.finance-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .finance-tabs{margin-bottom:16px}
-.menu button,.finance-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;font-family:inherit;font-weight:600;font-size:13px;color:var(--tx);background:var(--sf);border:1px solid rgba(var(--c),.45);border-radius:var(--r);cursor:pointer;box-shadow:0 2px 10px rgba(var(--c),.32)}
+.menu button,.finance-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 8px;font-family:inherit;font-weight:600;font-size:13px;color:var(--tx);background:var(--sf);border:1px solid rgba(var(--c),.45);border-radius:var(--r);cursor:pointer;box-shadow:0 2px 10px rgba(var(--c),.32)}
 .menu button:hover,.finance-tabs button.active{background:var(--ac);color:#fff;border-color:var(--ac)}
 .icon{font-size:16px;line-height:1}
 .en{font-size:9px;color:var(--tx3);font-family:Arial,sans-serif;font-weight:400}
@@ -29,10 +29,10 @@ body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg)
 .row textarea{flex-basis:100%;min-height:50px}
 .row button{padding:4px 18px;font-size:11px;min-height:28px;border-radius:5px;background:#059669;border:none;color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
 .message-box .row button{background:#2563eb}
-.search-panel{background:var(--sf);border-radius:var(--r);padding:8px 12px;box-shadow:var(--s1);border:1px solid var(--bd);margin-top:16px}
-.search-panel .row{margin:0}
-.search-panel .row>*{border-color:var(--bd)}
-.search-panel .row button{background:var(--ac)}
+.search-panel{background:var(--sf);border-radius:var(--r);padding:6px 10px;box-shadow:var(--s1);border:1px solid var(--bd);margin-top:12px}
+.search-panel .row{margin:0;gap:4px}
+.search-panel .row>*{border-color:var(--bd);min-height:30px;font-size:12px;padding:4px 8px}
+.search-panel .row button{background:var(--ac);font-size:12px;padding:4px 14px}
 .view-header{position:relative;display:flex;align-items:center;justify-content:center;background:var(--sf);border-radius:var(--rl);padding:14px 60px;box-shadow:var(--s1);margin-bottom:20px;border:1px solid var(--bd);min-height:56px}
 .view-header h2{font-size:16px}
 .back-btn{position:absolute;left:14px;background:none;border:none;color:var(--tx);font-size:22px;cursor:pointer}
@@ -79,14 +79,14 @@ tr:hover td{background:var(--acs)}
 html[lang=en] .en{display:none}
 .menu{padding-bottom:18px;border-bottom:2px solid var(--bd2)}
 .voucher-box{margin-top:24px}
-.search-panel{position:relative;margin-top:38px}
-.search-panel::before{content:'';position:absolute;top:-20px;left:0;right:0;border-top:2px solid var(--bd2)}
+.search-panel{position:relative;margin-top:34px}
+.search-panel::before{content:'';position:absolute;top:-18px;left:0;right:0;border-top:2px solid var(--bd2)}
 .pick{cursor:pointer;font-size:11px;font-weight:600;padding:3px 10px;border:1px solid rgba(5,150,105,.45);border-radius:5px;background:#fff;color:#047857}
 #preview{height:32px;border-radius:4px}
 .viewer{position:fixed;inset:0;background:rgba(15,23,42,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;z-index:99}
 .viewer img{max-width:100%;max-height:80vh}
-.pay-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;height:120px;margin:24px auto 0;border:1px solid rgba(5,150,105,.45);border-radius:var(--rl);background:#f0fdf4;color:#047857;font:700 14px inherit;font-family:inherit;box-shadow:0 4px 14px rgba(5,150,105,.25);cursor:pointer}
-.pay-tile span{font-size:34px;line-height:1.2}
+.pay-tile{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;margin:20px auto 0;border:1px solid rgba(5,150,105,.45);border-radius:var(--rl);background:#f0fdf4;color:#047857;font:700 15px inherit;font-family:inherit;box-shadow:0 4px 14px rgba(5,150,105,.25);cursor:pointer}
+.pay-tile span{font-size:24px;line-height:1}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-box{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--sf);border-radius:var(--rl);padding:12px}
 .modal .voucher-box{margin:8px 0 0;max-width:none;padding:10px}
@@ -100,14 +100,48 @@ html[lang=en] .en{display:none}
 .sheet th{background:#e2efda;color:#1e4620}
 #app>.search-panel:first-child{margin:0 0 16px}
 #app>.search-panel:first-child::before{display:none}
-.search-panel .row>*{min-height:36px;font-size:14px}
+.search-panel .row>*{min-height:30px;font-size:12px}
 
-/* ==== شريط التقرير السريع (سطر واحد) ==== */
-.quick-report-bar{width:100%;max-width:960px;display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:8px 12px;margin-bottom:16px;box-shadow:var(--s1)}
-.quick-report-bar label{font-size:12px;font-weight:700;color:var(--tx2);white-space:nowrap}
-.quick-report-bar select{flex:1;min-width:0;padding:7px 10px;font-size:13px;font-weight:600;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--sf);color:var(--tx);font-family:inherit}
-.quick-report-bar button{padding:7px 16px;font-size:13px;font-weight:600;border:none;border-radius:var(--rs);background:var(--ac);color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+/* ==== شريط التقرير السريع (سطر واحد مصغر) ==== */
+.quick-report-bar{width:100%;max-width:960px;display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:5px 10px;margin-bottom:14px;box-shadow:var(--s1)}
+.quick-report-bar label{font-size:11px;font-weight:700;color:var(--tx2);white-space:nowrap}
+.quick-report-bar select{flex:1;min-width:0;padding:4px 8px;font-size:11px;font-weight:600;border:1px solid var(--bd2);border-radius:5px;background:var(--sf);color:var(--tx);font-family:inherit;height:28px}
+.quick-report-bar button{padding:4px 12px;font-size:11px;font-weight:600;border:none;border-radius:5px;background:var(--ac);color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap;height:28px}
 .quick-report-bar button:hover{background:var(--ach)}
+
+/* ==== تمييز الأزرار ==== */
+.menu button.ring-green{box-shadow:inset 0 0 0 1px #10b981,0 2px 10px rgba(16,185,129,.25);border-color:#10b981}
+.menu button.ring-red{box-shadow:inset 0 0 0 1px #dc2626,0 2px 10px rgba(220,38,38,.25);border-color:#dc2626}
+.menu button.ring-blue{box-shadow:inset 0 0 0 1px #2563eb,0 2px 10px rgba(37,99,235,.25);border-color:#2563eb}
+.footer-btn.ring-yellow{box-shadow:inset 0 0 0 1px #eab308;border:1px solid #eab308;background:#fef9c3;color:#854d0e;font-weight:700}
+.footer-btn.small{padding:2px 6px;font-size:9px;border-radius:4px;opacity:.85}
+.footer-btn.small:hover{opacity:1}
+
+/* ==== شبكة الموظفين ==== */
+.emp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 16px}
+.emp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);box-shadow:var(--s1);cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--tx);transition:all .15s}
+.emp-tile:hover{transform:translateY(-2px);box-shadow:var(--s2);border-color:var(--ac)}
+.emp-tile.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.emp-tile .cnt{font-size:11px;font-weight:600;color:var(--tx2);opacity:.9}
+.emp-tile.active .cnt{color:#cbd5e1}
+.emp-tile .ico{font-size:22px;line-height:1}
+
+/* ==== قسم عمل جديد (شبكة رأس الصفحة + جدول المشاريع أسفل) ==== */
+.work-grid-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.work-tile{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:8px 10px;box-shadow:var(--s1);display:flex;flex-direction:column;gap:4px}
+.work-tile label{font-size:11px;font-weight:700;color:var(--tx2)}
+.work-tile input,.work-tile select{padding:6px 8px;font-size:12px;border:1px solid var(--bd);border-radius:5px;font-family:inherit;background:var(--sf);color:var(--tx);width:100%}
+.projects-center{margin-top:28px;padding-top:18px;border-top:2px dashed var(--bd2)}
+.projects-center h3{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:10px;text-align:center}
+.sort-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.sort-bar button{padding:4px 12px;font-size:11px;font-weight:600;border:1px solid var(--bd2);background:var(--sf);color:var(--tx2);border-radius:5px;cursor:pointer;font-family:inherit}
+.sort-bar button.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+/* ==== فاصل ومعلومات البرنامج أسفل الصفحة ==== */
+.page-divider{width:100%;max-width:960px;margin:28px 0 14px;border-top:2px solid var(--bd2);position:relative}
+.page-divider::after{content:'✦';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;color:var(--tx3);font-size:14px}
+.program-info{width:100%;max-width:960px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 16px;font-size:11px;color:var(--tx2);line-height:1.8;box-shadow:var(--s1);margin-bottom:8px;text-align:center}
+.program-info b{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -136,15 +170,28 @@ html[lang=en] .en{display:none}
     <option value="remaining">النسبة المتبقية</option>
     <option value="warehouseInv">جرد المستودع</option>
     <option value="kitchenInv">جرد المطبخ</option>
+    <option value="phoneList">رقم هاتف</option>
+    <option value="advancePay">دفعات مقدمة</option>
+    <option value="materialPrice">سعر مادة</option>
+    <option value="meterPrice">سعر متر</option>
   </select>
   <button onclick="runQuickReport($('#qr').value)">عرض</button>
 </div>
 
 <main id="app"></main>
 <div class="spacer"></div>
+
+<div class="page-divider"></div>
+<div class="program-info" id="progInfo"></div>
+
 <footer class="page-footer">
 <div>برنامج المحاسبة الخاص بمكتب المقاول عمر طلال — نظام إدارة الحسابات والمشاريع 2028<div id="status"></div></div>
-<div><button class="footer-btn" onclick="go('settings')">⚙ الإعدادات</button> <button class="footer-btn" onclick="backup()">↑ تصدير الحسابات</button> <button class="footer-btn" onclick="file.click()">↓ استيراد نسخة</button><input type="file" id="file" accept=".json" hidden onchange="restore(this)"></div>
+<div>
+<button class="footer-btn ring-yellow" onclick="go('settings')">⚙ الإعدادات</button>
+<button class="footer-btn small" onclick="backup()">↑ تصدير الحسابات</button>
+<button class="footer-btn small" onclick="file.click()">↓ استيراد نسخة</button>
+<input type="file" id="file" accept=".json" hidden onchange="restore(this)">
+</div>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -159,6 +206,7 @@ const num=v=>Number(v)||0;
 const money=v=>num(v).toLocaleString('en-US',{maximumFractionDigits:2})+' '+(DB.settings?.currency||'د.ع');
 const today=()=>new Date().toLocaleDateString('en-CA');
 const TYPES=['بناء','سيراميك','صبغ','كهرباء','سباكة','تكييف','نجارة','حدادة','بلاط','عزل','تجارة','أخرى'];
+const JOB_CATS=['عمال','خلفات','محاسبين','فورمان','مسؤولين بناية','طباخين','سائقين'];
 const projects=()=>DB.projects.map(p=>p.name);
 const staff=()=>DB.employees.map(e=>e.name);
 
@@ -174,7 +222,7 @@ const store=F('name:المادة:*|quantity:الكمية:n|unitPrice:سعر ال
 const S={
  projects:['المشاريع',F('name:اسم المشروع:*|status:الحالة|location:الموقع|budget:الميزانية:n|notes:ملاحظات',{status:['قيد التنفيذ','متأخر','متوقف','مكتمل']})],
  company_payments:['صكوك الشركات',F('project:المشروع|company:الشركة:*|workType:نوع العمل|building:البناية|floor:الطابق:n|area:المساحة:n|pricePerMeter:سعر المتر:n|completionPercent:المنجز %:n|paid:المدفوع:n|engineer:المهندس|notes:ملاحظات',{project:projects,workType:TYPES})],
- employees:['الموظفين',F('name:الاسم:*|workType:نوع العمل|site:الموقع|dailyWage:اليومية:n|advances:رصيد السلف:n|rating:التقييم من 5:n|phone:الهاتف|nationality:الجنسية|otherCosts:تكاليف أخرى:n',{workType:TYPES})],
+ employees:['الموظفين',F('name:الاسم:*|workType:نوع العمل|category:الفئة|site:الموقع|dailyWage:اليومية:n|advances:رصيد السلف:n|rating:التقييم من 5:n|phone:الهاتف|nationality:الجنسية|otherCosts:تكاليف أخرى:n',{workType:TYPES,category:JOB_CATS})],
  advances:['السلف',F('employee:الموظف:*|amount:المبلغ:n*|date:التاريخ:d|notes:ملاحظات',{employee:staff})],
  followup:['المتابعة',F('task:المهمة:*|status:الحالة|progress:الإنجاز %:n|due:موعد التسليم:d',{status:['قيد التنفيذ','متأخر','مكتمل']})],
  secretariat:['السكرتارية',F('title:العنوان:*|kind:النوع|detail:التفاصيل|date:التاريخ:d',{kind:['كتاب','مورد','مهندس','عامل وافد']})],
@@ -324,6 +372,7 @@ function closing(){
 
 /* الواجهة */
 let page='home',editing=null,query='',filters={};
+let empFilter='',projectSort='oldest';
 const cards=a=>`<div class="summary-grid">${a.map(([l,v])=>`<div class="summary-card"><div class="summary-label">${l}</div><div class="summary-value">${v}</div></div>`).join('')}</div>`;
 const table=(head,body)=>body.length?`<div class="table-wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${body.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="empty">لا توجد سجلات بعد</div>';
 const total=(a,k)=>a.reduce((s,r)=>s+num(r[k]),0);
@@ -364,8 +413,10 @@ function list(k){
  const fs=[...S[k][1]];
  if(k==='company_payments')fs.push({k:'totalCost',l:'الكلفة',money:1},{k:'actualAmount',l:'الفعلي',money:1},{k:'remainingPercent',l:'المتبقي %'});
  if(k==='works')fs.push({k:'value',l:'قيمة العمل',money:1},{k:'late',l:'أيام التأخير'},{k:'fine',l:'الغرامة المستحقة',money:1});
- const data=rows(k).map(r=>k==='works'?{...r,...workCalc(r)}:r).filter(r=>!query||Object.values(r).join(' ').includes(query))
+ let data=rows(k).map(r=>k==='works'?{...r,...workCalc(r)}:r)
+  .filter(r=>!query||Object.values(r).join(' ').includes(query))
   .filter(r=>Object.entries(filters).every(([f,v])=>!v||(f==='building'?String(r[f]||'').includes(v):String(r[f])===v)));
+ if(k==='employees'&&empFilter)data=data.filter(r=>(r.category||'')===empFilter);
  return table([...fs.map(f=>f.l),''],data.map(r=>[
   ...fs.map(f=>f.money||/amount|budget|Wage|Price|paid|penalty|cost$|otherCosts|^advances$|pricePerMeter/.test(f.k)?money(r[f.k]):esc(r[f.k]??'')),
   k==='finance.cash'&&r.ref?'قيد تلقائي':`<button class="edit" onclick="edit('${k}','${esc(r.id)}')">تعديل</button> <button class="del" onclick="remove('${k}','${esc(r.id)}')">حذف</button>`]));
@@ -379,7 +430,20 @@ function summary(k){
  if(k.startsWith('warehouses'))return cards([['قيمة المخزون',money(a.reduce((s,r)=>s+num(r.quantity)*num(r.unitPrice),0))]]);
  return '';
 }
-const MENU=[['works','teal','✚','عمل جديد','New Job'],['remaining','orange','％','النسب المتبقية','Remaining'],['projects','brown','▲','المشاريع','Projects'],['company_payments','blue','◆','صكوك الشركات (السلف)','Company Checks'],['followup','orange','●','المتابعة','Follow-up'],['employees','purple','◉','الموظفين','Employees'],['finance.cash','red','▼','المالية','Finance'],['secretariat','teal','◈','السكرتارية','Secretariat'],['warehouses.paint','gray','○','المستودعات','Warehouses'],['reports','gold','▪','الاستعلام','Inquiry'],['kitchen','indigo','◇','المطبخ','Kitchen'],['closing','blue','▣','الحسابات الختامية','Final Accounts']];
+const MENU=[
+ ['works','teal','✚','عمل جديد','New Job','ring-green'],
+ ['remaining','orange','％','النسب المتبقية','Remaining',''],
+ ['projects','brown','▲','المشاريع','Projects',''],
+ ['company_payments','blue','◆','صكوك الشركات (السلف)','Company Checks',''],
+ ['followup','orange','●','المتابعة','Follow-up',''],
+ ['employees','purple','◉','الموظفين','Employees',''],
+ ['finance.cash','red','▼','المالية','Finance','ring-red'],
+ ['secretariat','teal','◈','السكرتارية','Secretariat',''],
+ ['warehouses.paint','gray','○','المستودعات','Warehouses',''],
+ ['reports','gold','▪','الاستعلام','Inquiry',''],
+ ['kitchen','indigo','◇','المطبخ','Kitchen',''],
+ ['closing','blue','▣','الحسابات الختامية','Final Accounts','ring-blue']
+];
 const header=t=>`<div class="view-header"><button class="back-btn" onclick="go('home')" title="رجوع">←</button><h2>${t}</h2></div>`;
 const opts=(a,first)=>`<option value="">${first}</option>`+a.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
 const quick=(k,cls,title,inner)=>`<div class="${cls}"><div class="head"><span>● ${title}</span><a onclick="go('${k}')">عرض السجل (${DB[k]?.length||0})</a></div><form onsubmit="${k==='vouchers'?'saveVoucher(event)':`submitRow(event,'${k}')`}">${inner}</form></div>`;
@@ -395,29 +459,94 @@ function search(ev){
  ev.preventDefault();const q=Object.fromEntries(new FormData(ev.target));
  go('company_payments');filters=q;$('#list').innerHTML=list(page);
 }
+
+/* ==== شبكة الموظفين ==== */
+function empGridHtml(){
+ const counts={};JOB_CATS.forEach(c=>counts[c]=0);
+ DB.employees.forEach(e=>{const c=e.category||'';if(counts[c]!==undefined)counts[c]++});
+ const icons={'عمال':'👷','خلفات':'🧱','محاسبين':'📊','فورمان':'📋','مسؤولين بناية':'🏢','طباخين':'🍳','سائقين':'🚚'};
+ return `<div class="emp-grid">${JOB_CATS.map(c=>`<button class="emp-tile ${empFilter===c?'active':''}" onclick="setEmpFilter('${esc(c)}')"><span class="ico">${icons[c]||'👤'}</span><span>${esc(c)}</span><span class="cnt">${counts[c]||0}</span></button>`).join('')}
+ <button class="emp-tile ${empFilter===''?'active':''}" onclick="setEmpFilter('')"><span class="ico">👥</span><span>الكل</span><span class="cnt">${DB.employees.length}</span></button></div>`;
+}
+function setEmpFilter(c){empFilter=empFilter===c?'':c;render()}
+
+/* ==== قسم عمل جديد: شبكة رأس + جدول مشاريع أسفل ==== */
+function worksPage(){
+ const editingRow=rows('works').find(r=>r.id===editing);
+ const w=editingRow||{};
+ const projectsSorted=[...DB.projects].sort((a,b)=>{
+  if(projectSort==='oldest')return (a.createdAt||'').localeCompare(b.createdAt||'');
+  if(projectSort==='newest')return (b.createdAt||'').localeCompare(a.createdAt||'');
+  if(projectSort==='name')return (a.name||'').localeCompare(b.name||'','ar');
+  if(projectSort==='status')return (a.status||'').localeCompare(b.status||'','ar');
+  return 0;
+ });
+ return header('عمل جديد')
+  +`<form class="item-form" onsubmit="submitRow(event,'works')">`
+  +`<div class="work-grid-head">`
+  +`<div class="work-tile"><label>اسم المشروع *</label><select name="project" required>${opts(projects(),'اختر')}${w.project&&!projects().includes(w.project)?`<option value="${esc(w.project)}" selected>${esc(w.project)}</option>`:''}</select></div>`
+  +`<div class="work-tile"><label>العمل</label><select name="workType">${opts(TYPES,'اختر')}${w.workType&&!TYPES.includes(w.workType)?`<option value="${esc(w.workType)}" selected>${esc(w.workType)}</option>`:''}</select></div>`
+  +`<div class="work-tile"><label>نسبة التنفيذ المسلمة %</label><input name="progress" type="number" min="0" step="any" value="${esc(w.progress??'')}"></div>`
+  +`<div class="work-tile"><label>الموقع *</label><input name="location" required value="${esc(w.location??'')}"></div>`
+  +`<div class="work-tile"><label>المساحة</label><input name="area" type="number" min="0" step="any" value="${esc(w.area??'')}"></div>`
+  +`<div class="work-tile"><label>سعر المتر</label><input name="pricePerMeter" type="number" min="0" step="any" value="${esc(w.pricePerMeter??'')}"></div>`
+  +`<div class="work-tile"><label>المهندس المسؤول</label><input name="engineer" value="${esc(w.engineer??'')}"></div>`
+  +`<div class="work-tile"><label>مراحل التسليم</label><input name="stages" value="${esc(w.stages??'')}"></div>`
+  +`<div class="work-tile"><label>تاريخ البدء</label><input name="startDate" type="date" value="${esc(w.startDate??today())}"></div>`
+  +`<div class="work-tile"><label>تاريخ التسليم</label><input name="deliveryDate" type="date" value="${esc(w.deliveryDate??'')}"></div>`
+  +`<div class="work-tile"><label>غرامة كل يوم تأخير</label><input name="penalty" type="number" min="0" step="any" value="${esc(w.penalty??'')}"></div>`
+  +`<div class="work-tile"><label>تاريخ التسليم الفعلي</label><input name="deliveredOn" type="date" value="${esc(w.deliveredOn??'')}"></div>`
+  +`</div>`
+  +`<button class="primary">${editingRow?'حفظ التعديل':'إضافة'}</button>`
+  +`</form>`
+  +summary('works')
+  +`<input class="filter" placeholder="بحث في هذا القسم" value="${esc(query)}" oninput="query=this.value;filters={};$('#list').innerHTML=list('works')"><div id="list">${list('works')}</div>`
+  +`<button class="secondary" onclick="download(rows('works'),'works')">↑ تصدير القسم</button>`
+  +`<div class="projects-center">
+    <h3>معلومات المشاريع</h3>
+    <div class="sort-bar">
+      <button class="${projectSort==='oldest'?'active':''}" onclick="setSort('oldest')">الأقدم</button>
+      <button class="${projectSort==='newest'?'active':''}" onclick="setSort('newest')">الأحدث</button>
+      <button class="${projectSort==='name'?'active':''}" onclick="setSort('name')">حسب الاسم</button>
+      <button class="${projectSort==='status'?'active':''}" onclick="setSort('status')">حسب الحالة</button>
+    </div>
+    ${table(['اسم المشروع','الحالة','الموقع','الميزانية','ملاحظات'],projectsSorted.map(p=>[esc(p.name),esc(p.status),esc(p.location),money(p.budget),esc(p.notes)]))}
+   </div>`;
+}
+function setSort(s){projectSort=s;render()}
+
 function render(){
  const app=$('#app');
  $('#status').textContent='إجمالي السجلات: '+Object.keys(S).reduce((n,k)=>n+(rows(k)?.length||0),0);
- if(page==='settings'){app.innerHTML=settingsView();}else if(page==='home'){
+ $('#progInfo').innerHTML=`<b>برنامج OTA — مكتب المقاول عمر طلال</b><br>نظام إدارة الحسابات والمشاريع — إصدار 2028<br>تخزين سحابي عبر Firebase Realtime Database · واجهة عربية/إنكليزية · نسخ احتياطي محلي`;
+ if(page==='settings'){app.innerHTML=settingsView();}
+ else if(page==='home'){
   app.innerHTML=`<div class="search-panel"><form class="row" onsubmit="search(event)"><select name="project">${opts(projects(),'المشروع')}</select><input name="building" placeholder="رقم البناية"><input name="floor" type="number" min="1" max="32" placeholder="رقم الطابق"><button>بحث وتصفية</button></form></div>`
-  +`<div class="menu">${MENU.map(([k,c,i,a,e])=>`<button data-color="${c}" onclick="go('${k}')"><span class="icon">${i}</span><span>${a}</span><span class="en">${e}</span></button>`).join('')}</div>`
+  +`<div class="menu">${MENU.map(([k,c,i,a,e,ring])=>`<button class="${ring||''}" data-color="${c}" onclick="go('${k}')"><span class="icon">${i}</span><span>${a}</span><span class="en">${e}</span></button>`).join('')}</div>`
   +`<button class="pay-tile" onclick="openPay()"><span>＋</span>عملية دفع</button>`;
- }else if(page==='remaining'){
-  app.innerHTML=header('النسب المتبقية')+remaining();
- }else if(page==='closing'){
-  app.innerHTML=header('الحسابات الختامية')+closing();
- }else if(page==='kitchen'){
+ }
+ else if(page==='remaining'){app.innerHTML=header('النسب المتبقية')+remaining();}
+ else if(page==='closing'){app.innerHTML=header('الحسابات الختامية')+closing();}
+ else if(page==='works'){app.innerHTML=worksPage();}
+ else if(page==='employees'){
+  app.innerHTML=header('الموظفين')+empGridHtml()+form('employees',rows('employees').find(r=>r.id===editing))
+   +`<input class="filter" placeholder="بحث في هذا القسم" value="${esc(query)}" oninput="query=this.value;filters={};$('#list').innerHTML=list('employees')"><div id="list">${list('employees')}</div>`
+   +`<button class="secondary" onclick="download(rows('employees'),'employees')">↑ تصدير القسم</button>`;
+ }
+ else if(page==='kitchen'){
   app.innerHTML=header('المطبخ')+['kitchen_plan','kitchen'].map(k=>`<h3 style="margin:16px 0 8px">${S[k][0]}</h3>`+form(k,rows(k).find(r=>r.id===editing))+list(k)).join('');
- }else if(page==='reports'){
+ }
+ else if(page==='reports'){
   app.innerHTML=header('الاستعلام')+`<div class="item-form"><select class="filter" onchange="$('#out').innerHTML=this.value?REPORTS[this.value]():''">${opts(Object.keys(REPORTS),'-- اختر نوع التقرير --')}</select></div><div id="out"></div>`;
- }else{
+ }
+ else{
   const [g,sub]=page.split('.');
   const tabs=sub?`<div class="finance-tabs">${Object.keys(S).filter(k=>k.startsWith(g+'.')).map(k=>`<button class="${k===page?'active':''}" data-color="${g==='finance'?'green':'purple'}" onclick="go('${k}')">${S[k][0]}</button>`).join('')}</div>`:'';
   app.innerHTML=header(g==='finance'?'المالية':g==='warehouses'?'المستودعات':S[page][0])+tabs+summary(page)+form(page,rows(page).find(r=>r.id===editing))
   +`<input class="filter" placeholder="بحث في هذا القسم" value="${esc(query)}" oninput="query=this.value;filters={};$('#list').innerHTML=list(page)"><div id="list">${list(page)}</div>${page==='secretariat'?archive():''}<button class="secondary" onclick="download(rows(page),page)">↑ تصدير القسم</button>`;
  }
 }
-function go(k){closePay();page=k;editing=null;query='';filters={};render();scrollTo(0,0)}
+function go(k){closePay();page=k;editing=null;query='';filters={};empFilter='';render();scrollTo(0,0)}
 function edit(k,id){editing=id;render();scrollTo(0,0)}
 
 function submitRow(ev,k){
@@ -467,7 +596,7 @@ const REPORTS={
  'ملاحظات المهندسين':()=>table(['المهندس','الشركة','المشروع','الملاحظات'],DB.company_payments.filter(r=>r.engineer&&r.notes).map(r=>[r.engineer,r.company,r.project,r.notes].map(esc)))
 };
 
-/* ===== التقارير السريعة (الشريط العلوي) ===== */
+/* ===== التقارير السريعة ===== */
 const kitchenStock=()=>DB.kitchen.map(r=>({...r,store:'مستودع المطبخ'}));
 function reportActiveProjects(){
  const a=DB.projects.filter(p=>p.status==='قيد التنفيذ');
@@ -494,20 +623,32 @@ function reportKitchen(){
  return header('جرد المطبخ')+cards([['عدد الأصناف',a.length],['قيمة المخزون',money(a.reduce((s,r)=>s+num(r.quantity)*num(r.cost),0))]])
  +table(['الصنف','الكمية','كلفة الشراء','القيمة','ملاحظات'],a.map(r=>[esc(r.name),num(r.quantity),money(r.cost),money(num(r.quantity)*num(r.cost)),esc(r.notes)]));
 }
+function reportPhoneList(){
+ const a=DB.employees.filter(e=>e.phone);
+ return header('أرقام الهواتف')+cards([['عدد الموظفين بأرقام',a.length]])
+ +table(['الاسم','الفئة','نوع العمل','الموقع','الهاتف'],a.map(e=>[esc(e.name),esc(e.category),esc(e.workType),esc(e.site),esc(e.phone)]));
+}
+function reportAdvancePay(){
+ const a=DB.finance.advance_payments;
+ return header('الدفعات المقدمة')+cards([['عدد الدفعات',a.length],['إجمالي المبالغ',money(a.reduce((s,r)=>s+num(r.amount),0))]])
+ +table(['التاريخ','المستفيد','المشروع','المبلغ','البيان','ملاحظات'],a.map(r=>[esc(r.date),esc(r.beneficiary),esc(r.project),money(r.amount),esc(r.description),esc(r.notes)]));
+}
+function reportMaterialPrice(){
+ const a=stores().concat(kitchenStock());
+ return header('سعر مادة')+table(['المستودع','المادة','سعر المفرد','الكمية','الحد الأدنى'],a.map(r=>[r.store,esc(r.name),money(r.unitPrice??r.cost),num(r.quantity),num(r.minOrder)]));
+}
+function reportMeterPrice(){
+ const a=DB.works.concat(DB.company_payments).filter(r=>num(r.pricePerMeter));
+ return header('سعر متر')+table(['المصدر','المشروع/الشركة','نوع العمل','المساحة','سعر المتر','القيمة'],a.map(r=>[r.project?'عمل':'صك',esc(r.project||r.company),esc(r.workType),num(r.area),money(r.pricePerMeter),money(num(r.area)*num(r.pricePerMeter))]));
+}
 const QUICK_REPORTS={
- activeProjects:reportActiveProjects,
- doneWorks:reportDoneWorks,
- remaining:reportRemaining,
- warehouseInv:reportWarehouse,
- kitchenInv:reportKitchen
+ activeProjects:reportActiveProjects,doneWorks:reportDoneWorks,remaining:reportRemaining,
+ warehouseInv:reportWarehouse,kitchenInv:reportKitchen,phoneList:reportPhoneList,
+ advancePay:reportAdvancePay,materialPrice:reportMaterialPrice,meterPrice:reportMeterPrice
 };
 function runQuickReport(val){
- if(!val)return;
- const fn=QUICK_REPORTS[val];
- if(!fn)return;
- closePay();
- $('#app').innerHTML=fn();
- window.scrollTo(0,0);
+ if(!val)return;const fn=QUICK_REPORTS[val];if(!fn)return;
+ closePay();$('#app').innerHTML=fn();window.scrollTo(0,0);
 }
 
 /* النسخ الاحتياطي */
@@ -561,10 +702,8 @@ async function pickPhoto(input){
  catch(e){alert('تعذر قراءة الصورة')}
 }
 async function storePhoto(id,img){
- try{
-  await photo('readwrite',p=>p.put(img,id));
-  DB.vouchers.find(v=>v.id===id).hasPhoto=true;save();render();
- }catch(e){alert('تعذر حفظ الصورة')}
+ try{await photo('readwrite',p=>p.put(img,id));DB.vouchers.find(v=>v.id===id).hasPhoto=true;save();render();}
+ catch(e){alert('تعذر حفظ الصورة')}
 }
 async function attach(id,input){try{await storePhoto(id,await shrink(input.files[0]))}catch(e){alert('تعذر قراءة الصورة')}}
 function saveVoucher(ev){
@@ -612,7 +751,7 @@ const settingsView=()=>header('الإعدادات')
  +`<div class="item-form" style="margin-top:16px"><button class="primary" onclick="backup()">حفظ نسخة احتياطية</button> <button class="del" onclick="factoryReset()">إعادة ضبط المصنع (تهيئة)</button></div>`;
 
 /* الترجمة الإنكليزية */
-const EN=Object.fromEntries(`رقم البناية=Building no.|رقم الطابق=Floor no.|بحث وتصفية=Search and filter|النسب المتبقية=Remaining work|نسبة التنفيذ المسلمة %=Delivered progress %|نسبة التنفيذ %=Progress %|المبلغ المستلم=Amount received|النسبة المتبقية %=Remaining %|آخر موعد للتسليم=Delivery deadline|العمل=Work|إجمالي المبلغ المستلم=Total received|↑ تصدير إلى Excel=↑ Export to Excel|عمل جديد=New job|المهندس المسؤول=Engineer in charge|مراحل التسليم=Delivery stages|تاريخ البدء=Start date|تاريخ التسليم=Delivery date|غرامة كل يوم تأخير=Penalty per late day|تاريخ التسليم الفعلي=Actual delivery date|قيمة العمل=Job value|أيام التأخير=Days late|الغرامة المستحقة=Penalty due|إجمالي قيمة الأعمال=Total job value|إجمالي الغرامات=Total penalties|الأعمال المتأخرة وغراماتها=Late jobs and penalties|الغرامة=Penalty|عملية دفع=Payment|✕ إغلاق=✕ Close|الحسابات الختامية=Final Accounts|مستودع المطبخ=Kitchen store|جدول الطبخ الأسبوعي=Weekly cooking plan|اليوم=Day|الطبق=Dish|المواد=Ingredients|عدد الوجبات=Meals|كلفة الشراء=Purchase cost|المدفوع=Paid|المدفوع للشراء=Paid for purchase|الحساب=Account|الحساب المقابل=Counter account|تسجيل مصروف (عملية دفع)=Record expense|حساب المصاريف=Expense account|التصنيف=Category|المجموع=Total|مصاريف ثابتة=Fixed expenses|مصاريف متغيرة=Variable expenses|مصاريف نثرية=Petty expenses|حساب الأرباح والخسائر=Profit and loss|الإيرادات=Revenue|صافي الربح=Net profit|ميزان المراجعة=Trial balance|مدين=Debit|دائن=Credit|الميزانية العمومية=Balance sheet|الموجودات=Assets|المطلوبات (القروض)=Liabilities (loans)|حقوق الملكية=Equity|دفتر اليومية=Journal|📷 الكاميرا=📷 Camera|🖼 الاستديو=🖼 Gallery|عمليات الدفع والوصولات=Payments and receipts|الوصل=Receipt|عرض الوصل=View receipt|إرفاق وصل=Attach receipt|تنزيل الصورة=Download image|إغلاق=Close|الإعدادات=Settings|⚙ الإعدادات=⚙ Settings|اللغة=Language|العملة=Currency|دينار عراقي=Iraqi Dinar|دولار=US Dollar|المستخدمين=Users|إنشاء مستخدم جديد=New user|إنشاء=Create|اسم المستخدم=Username|كلمة المرور=Password|دخول عام=General login|حفظ نسخة احتياطية=Save backup|إعادة ضبط المصنع (تهيئة)=Factory reset|تسجيل الدخول=Log in|خروج=Log out|مكتب المقاول عمر طلال=Omar Talal Contracting Office|برنامج المحاسبة الخاص بمكتب المقاول عمر طلال — نظام إدارة الحسابات والمشاريع 2028=Omar Talal Office Accounting and Project Management 2028|↑ تصدير الحسابات=↑ Export accounts|↓ استيراد نسخة=↓ Import backup|↑ تصدير القسم=↑ Export section|المشاريع=Projects|صكوك الشركات (السلف)=Company Checks|صكوك الشركات=Company Checks|المتابعة=Follow-up|السلف=Advances|الموظفين=Employees|المالية=Finance|السكرتارية=Secretariat|المستودعات=Warehouses|الاستعلام=Inquiry|المطبخ=Kitchen|عمليات الدفع=Payments|الرسائل=Messages|الصندوق=Cash|المصرف=Bank|القروض=Loans|الدفعات المقدمة=Advance payments|مستودع الصبغ=Paint store|مستودع السيراميك=Ceramic store|مستودع الجبسم بورد=Gypsum store|مستودع فارغ 1=Empty store 1|مستودع فارغ 2=Empty store 2|● عملية دفع=● Payment|البيان=Description|المبلغ=Amount|المستلم=Recipient|رقم الفاتورة=Invoice no.|ملاحظات=Notes|حفظ=Save|إضافة=Add|حفظ التعديل=Save changes|تعديل=Edit|حذف=Delete|بحث=Search|المشروع=Project|نوع العمل=Work type|البناية=Building|الطابق=Floor|بحث في هذا القسم=Search this section|لا توجد سجلات بعد=No records yet|اختر=Select|-- اختر نوع التقرير --=-- Select report --|اسم المشروع=Project name|الحالة=Status|الموقع=Location|الميزانية=Budget|الشركة=Company|المساحة=Area|سعر المتر=Price per metre|المنجز %=Done %|المهندس=Engineer|الكلفة=Cost|الفعلي=Actual|المتبقي %=Remaining %|الاسم=Name|اليومية=Daily wage|رصيد السلف=Advance balance|التقييم من 5=Rating /5|الهاتف=Phone|الجنسية=Nationality|تكاليف أخرى=Other costs|الموظف=Employee|التاريخ=Date|المهمة=Task|الإنجاز %=Progress %|موعد التسليم=Due date|العنوان=Title|النوع=Type|التفاصيل=Details|العملية=Operation|رقم الحساب=Account no.|الجهة المقرضة=Lender|الفائدة %=Interest %|الاستحقاق=Due|المسدد=Paid|المستفيد=Beneficiary|المادة=Item|الكمية=Quantity|سعر المفرد=Unit price|الحد الأدنى=Minimum|الصنف=Item|المستودع=Store|القيمة=Value|العدد=Count|الراتب=Salary|الصافي=Net|الشهر=Month|المصاريف=Expenses|رصيد الصندوق=Cash balance|رصيد المصرف=Bank balance|المتبقي من القروض=Loans remaining|قيمة المخزون=Stock value|سلف الموظفين=Employee advances|قيد تلقائي=Auto entry|قيد التنفيذ=In progress|متأخر=Delayed|متوقف=Stopped|مكتمل=Completed|إيراد=Income|صرف=Expense|إيداع=Deposit|سحب=Withdrawal|سير العمل=Workflow|التأخير في التسليم=Delivery delays|جرد المستودع=Inventory|حالة العدة والأدوات (تحت الحد)=Low stock|عدد الموظفين=Headcount|الرواتب الشهرية (26 يوماً)=Monthly salaries (26 days)|المصاريف الشهرية=Monthly expenses|ملاحظات المهندسين=Engineer notes|تأكيد الحذف؟=Delete?|أكمل الحقول المطلوبة=Fill the required fields|اسم المستخدم أو كلمة المرور غير صحيحة=Wrong username or password`.split('|').map(x=>x.split('=')));
+const EN=Object.fromEntries(`رقم البناية=Building no.|رقم الطابق=Floor no.|بحث وتصفية=Search and filter|النسب المتبقية=Remaining work|نسبة التنفيذ المسلمة %=Delivered progress %|نسبة التنفيذ %=Progress %|المبلغ المستلم=Amount received|النسبة المتبقية %=Remaining %|آخر موعد للتسليم=Delivery deadline|العمل=Work|إجمالي المبلغ المستلم=Total received|↑ تصدير إلى Excel=↑ Export to Excel|عمل جديد=New job|المهندس المسؤول=Engineer in charge|مراحل التسليم=Delivery stages|تاريخ البدء=Start date|تاريخ التسليم=Delivery date|غرامة كل يوم تأخير=Penalty per late day|تاريخ التسليم الفعلي=Actual delivery date|قيمة العمل=Job value|أيام التأخير=Days late|الغرامة المستحقة=Penalty due|إجمالي قيمة الأعمال=Total job value|إجمالي الغرامات=Total penalties|الأعمال المتأخرة وغراماتها=Late jobs and penalties|الغرامة=Penalty|عملية دفع=Payment|✕ إغلاق=✕ Close|الحسابات الختامية=Final Accounts|مستودع المطبخ=Kitchen store|جدول الطبخ الأسبوعي=Weekly cooking plan|اليوم=Day|الطبق=Dish|المواد=Ingredients|عدد الوجبات=Meals|كلفة الشراء=Purchase cost|المدفوع=Paid|المدفوع للشراء=Paid for purchase|الحساب=Account|الحساب المقابل=Counter account|تسجيل مصروف (عملية دفع)=Record expense|حساب المصاريف=Expense account|التصنيف=Category|المجموع=Total|مصاريف ثابتة=Fixed expenses|مصاريف متغيرة=Variable expenses|مصاريف نثرية=Petty expenses|حساب الأرباح والخسائر=Profit and loss|الإيرادات=Revenue|صافي الربح=Net profit|ميزان المراجعة=Trial balance|مدين=Debit|دائن=Credit|الميزانية العمومية=Balance sheet|الموجودات=Assets|المطلوبات (القروض)=Liabilities (loans)|حقوق الملكية=Equity|دفتر اليومية=Journal|📷 الكاميرا=📷 Camera|🖼 الاستديو=🖼 Gallery|عمليات الدفع والوصولات=Payments and receipts|الوصل=Receipt|عرض الوصل=View receipt|إرفاق وصل=Attach receipt|تنزيل الصورة=Download image|إغلاق=Close|الإعدادات=Settings|⚙ الإعدادات=⚙ Settings|اللغة=Language|العملة=Currency|دينار عراقي=Iraqi Dinar|دولار=US Dollar|المستخدمين=Users|إنشاء مستخدم جديد=New user|إنشاء=Create|اسم المستخدم=Username|كلمة المرور=Password|دخول عام=General login|حفظ نسخة احتياطية=Save backup|إعادة ضبط المصنع (تهيئة)=Factory reset|تسجيل الدخول=Log in|خروج=Log out|مكتب المقاول عمر طلال=Omar Talal Contracting Office|برنامج المحاسبة الخاص بمكتب المقاول عمر طلال — نظام إدارة الحسابات والمشاريع 2028=Omar Talal Office Accounting and Project Management 2028|↑ تصدير الحسابات=↑ Export accounts|↓ استيراد نسخة=↓ Import backup|↑ تصدير القسم=↑ Export section|المشاريع=Projects|صكوك الشركات (السلف)=Company Checks|صكوك الشركات=Company Checks|المتابعة=Follow-up|السلف=Advances|الموظفين=Employees|المالية=Finance|السكرتارية=Secretariat|المستودعات=Warehouses|الاستعلام=Inquiry|المطبخ=Kitchen|عمليات الدفع=Payments|الرسائل=Messages|الصندوق=Cash|المصرف=Bank|القروض=Loans|الدفعات المقدمة=Advance payments|مستودع الصبغ=Paint store|مستودع السيراميك=Ceramic store|مستودع الجبسم بورد=Gypsum store|مستودع فارغ 1=Empty store 1|مستودع فارغ 2=Empty store 2|● عملية دفع=● Payment|البيان=Description|المبلغ=Amount|المستلم=Recipient|رقم الفاتورة=Invoice no.|ملاحظات=Notes|حفظ=Save|إضافة=Add|حفظ التعديل=Save changes|تعديل=Edit|حذف=Delete|بحث=Search|المشروع=Project|نوع العمل=Work type|البناية=Building|الطابق=Floor|بحث في هذا القسم=Search this section|لا توجد سجلات بعد=No records yet|اختر=Select|-- اختر نوع التقرير --=-- Select report --|اسم المشروع=Project name|الحالة=Status|الموقع=Location|الميزانية=Budget|الشركة=Company|المساحة=Area|سعر المتر=Price per metre|المنجز %=Done %|المهندس=Engineer|الكلفة=Cost|الفعلي=Actual|المتبقي %=Remaining %|الاسم=Name|اليومية=Daily wage|رصيد السلف=Advance balance|التقييم من 5=Rating /5|الهاتف=Phone|الجنسية=Nationality|تكاليف أخرى=Other costs|الموظف=Employee|التاريخ=Date|المهمة=Task|الإنجاز %=Progress %|موعد التسليم=Due date|العنوان=Title|النوع=Type|التفاصيل=Details|العملية=Operation|رقم الحساب=Account no.|الجهة المقرضة=Lender|الفائدة %=Interest %|الاستحقاق=Due|المسدد=Paid|المستفيد=Beneficiary|المادة=Item|الكمية=Quantity|سعر المفرد=Unit price|الحد الأدنى=Minimum|الصنف=Item|المستودع=Store|القيمة=Value|العدد=Count|الراتب=Salary|الصافي=Net|الشهر=Month|المصاريف=Expenses|رصيد الصندوق=Cash balance|رصيد المصرف=Bank balance|المتبقي من القروض=Loans remaining|قيمة المخزون=Stock value|سلف الموظفين=Employee advances|قيد تلقائي=Auto entry|قيد التنفيذ=In progress|متأخر=Delayed|متوقف=Stopped|مكتمل=Completed|إيراد=Income|صرف=Expense|إيداع=Deposit|سحب=Withdrawal|سير العمل=Workflow|التأخير في التسليم=Delivery delays|جرد المستودع=Inventory|حالة العدة والأدوات (تحت الحد)=Low stock|عدد الموظفين=Headcount|الرواتب الشهرية (26 يوماً)=Monthly salaries (26 days)|المصاريف الشهرية=Monthly expenses|ملاحظات المهندسين=Engineer notes|تأكيد الحذف؟=Delete?|أكمل الحقول المطلوبة=Fill the required fields|اسم المستخدم أو كلمة المرور غير صحيحة=Wrong username or password|الفئة=Category`.split('|').map(x=>x.split('=')));
 const T=t=>EN[t]||t.replace('عرض السجل','View records').replace('إجمالي السجلات','Total records');
 function translate(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);

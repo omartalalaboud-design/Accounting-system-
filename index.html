@@ -22,14 +22,12 @@ html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 30px;line-height:1.45;-webkit-font-smoothing:antialiased}
 #app{width:100%;max-width:900px;padding:0 12px}
 
-/* ===== الشريط العلوي ===== */
 .top{width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 8px;position:sticky;top:0;background:rgba(242,242,247,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);z-index:40;border-bottom:.5px solid var(--sep)}
 .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
 .brand-logo{width:38px;height:38px;flex-shrink:0}
 .brand-text strong{display:block;font-size:17px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.1}
 .brand-text small{font-size:10px;color:var(--tx3);font-weight:500}
 
-/* ===== أدوات علوية ===== */
 .top-tools{display:flex;align-items:center;gap:6px}
 .tool-icon{position:relative;width:36px;height:36px;border-radius:50%;background:var(--sf);border:none;box-shadow:var(--sh);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--tx)}
 .tool-icon:hover{box-shadow:var(--shl)}
@@ -43,17 +41,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 
 /* ===== شاشة الدخول ===== */
 .login-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:30px 20px 20px;z-index:200;overflow:auto}
+.login-screen[hidden]{display:none}
 .login-logo{width:90px;height:90px;margin-bottom:14px;flex-shrink:0}
 .login-title{font-size:20px;font-weight:800;color:var(--tx);letter-spacing:-.3px;margin-bottom:4px;text-align:center}
-.login-subtitle{font-size:12px;color:var(--tx3);font-weight:500;text-align:center;margin-bottom:36px;line-height:1.5}
+.login-subtitle{font-size:12px;color:var(--tx3);font-weight:500;text-align:center;margin-bottom:28px;line-height:1.5}
 .login-form{width:100%;max-width:300px;background:var(--sf);border-radius:var(--rl);padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;margin:auto 0}
 .login-form input{padding:12px 14px;border:none;border-radius:var(--rs);font-family:inherit;font-size:14px;background:var(--sf3);color:var(--tx);width:100%}
 .login-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(58,110,165,.25);background:var(--sf)}
 .login-form button{padding:12px 14px;background:var(--ios-blue);color:#fff;border:none;border-radius:var(--rs);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px}
 .login-form button:active{opacity:.8}
 .login-error{font-size:12px;color:var(--ios-red);text-align:center;min-height:16px;font-weight:600}
-.login-footer{width:100%;max-width:300px;margin-top:auto;padding-top:16px;border-top:.5px solid var(--sep);display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--tx3);text-align:center}
-.login-footer b{color:var(--tx2);font-weight:600}
+
+/* ===== بطاقة المعلومات التقنية أسفل الدخول ===== */
+.login-tech{width:100%;max-width:340px;margin-top:auto;padding-top:16px}
+.tech-card{background:var(--sf);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px}
+.tech-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;line-height:1.5}
+.tech-row .lbl{color:var(--tx3);font-weight:600}
+.tech-row .val{color:var(--tx);font-weight:700;text-align:left;font-variant-numeric:tabular-nums}
+.tech-row .val.ok{color:var(--ios-green)}
+.tech-row .val.warn{color:var(--ios-orange)}
+.tech-sep{height:.5px;background:var(--sep);margin:2px 0}
+.tech-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.tech-tag{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--sf3);color:var(--tx2);letter-spacing:.3px}
+.tech-footer{font-size:10px;color:var(--tx3);text-align:center;margin-top:8px;font-weight:500}
 
 /* ===== شريط التقرير ===== */
 .quick-report-bar{width:calc(100% - 24px);max-width:900px;display:flex;align-items:center;gap:6px;background:var(--sf);border-radius:14px;padding:6px 10px;margin:0 auto 10px;box-shadow:var(--sh)}
@@ -62,7 +72,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 .quick-report-bar button{padding:6px 12px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:var(--gray-btn);color:var(--gray-btn-tx);cursor:pointer;font-family:inherit;white-space:nowrap;height:32px;transition:opacity .15s}
 .quick-report-bar button:active{opacity:.7}
 
-/* ===== المحتوى ===== */
 .menu,.finance-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .finance-tabs{margin-bottom:14px}
 .menu button,.finance-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 6px;font-family:inherit;font-weight:600;font-size:11px;color:var(--tx);background:var(--sf);border:none;border-radius:var(--rl);cursor:pointer;box-shadow:var(--sh);transition:transform .12s ease,box-shadow .12s ease}
@@ -105,7 +114,6 @@ tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--sf2)}
 .empty{background:var(--sf);border-radius:var(--rl);padding:32px 24px;text-align:center;color:var(--tx3);font-size:14px;box-shadow:var(--sh);margin-top:10px}
 
-/* ===== البحث المصغر في الرئيسية ===== */
 .search-panel{background:var(--sf);border-radius:14px;padding:6px;box-shadow:var(--sh);margin:0 0 12px}
 .search-panel .row{margin:0;gap:4px;flex-wrap:nowrap;align-items:center}
 .search-panel .row>*{border:none;background:var(--sf3);min-height:32px;height:32px;font-size:12px;padding:4px 8px;border-radius:8px;min-width:0}
@@ -115,7 +123,6 @@ tr:hover td{background:var(--sf2)}
 .search-panel .row button{background:var(--gray-btn);color:var(--gray-btn-tx);padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;flex:0 0 auto}
 .filter{margin-top:8px}
 
-/* ===== أزرار التذييل ===== */
 .page-footer{width:100%;max-width:900px;margin-top:18px;padding:8px 16px 4px;background:transparent;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .footer-btn{padding:7px 13px;font-size:12px;border-radius:10px;background:rgba(255,255,255,.9);color:var(--tx);box-shadow:var(--sh);font-weight:600}
 .footer-btn.ring-gray{background:#d1d1d6;color:#3a3a3c;border:none}
@@ -228,29 +235,39 @@ tr:hover td{background:var(--sf2)}
 
 <!-- شاشة الدخول -->
 <div class="login-screen" id="loginScreen" hidden>
-  <!-- اللوغو المبتكر: مثلث السقف + حرفا OTA -->
   <svg class="login-logo" viewBox="0 0 100 100" aria-label="OTA">
-    <!-- إطار سداسي مبسط -->
     <path d="M50 6 L86 26 L86 74 L50 94 L14 74 L14 26 Z" fill="#1c2635" stroke="#c9a44a" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- سقف مثلث -->
     <path d="M30 42 L50 24 L70 42" fill="none" stroke="#c9a44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- OTA بأحرف هندسية -->
     <text x="50" y="68" text-anchor="middle" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="20" font-weight="800" fill="#f0d78a" letter-spacing="1">OTA</text>
-    <!-- خط سفلي -->
     <line x1="34" y1="76" x2="66" y2="76" stroke="#c9a44a" stroke-width="2" stroke-linecap="round"/>
   </svg>
   <h1 class="login-title">برنامج محاسبة</h1>
   <div class="login-subtitle">خاص بمكتب المقاول عمر طلال<br>نظام إدارة الحسابات والمشاريع</div>
-  <form class="login-form" onsubmit="doLogin(event)">
+  <form class="login-form" onsubmit="doLogin(event)" autocomplete="off">
     <input name="user" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="username" required>
     <input name="pass" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
     <div class="login-error" id="loginErr"></div>
     <button type="submit">دخول</button>
   </form>
-  <div class="login-footer" id="loginFooter">
-    <div>التخزين: <b>Firebase Realtime</b></div>
-    <div>آخر تحديث: <b id="lfUpdate">—</b></div>
-    <div>عدد المستندات: <b id="lfDocs">—</b></div>
+
+  <!-- بطاقة المعلومات التقنية -->
+  <div class="login-tech">
+    <div class="tech-card">
+      <div class="tech-row"><span class="lbl">التخزين السحابي</span><span class="val" id="tcStore">Firebase Realtime</span></div>
+      <div class="tech-row"><span class="lbl">حالة الاتصال</span><span class="val" id="tcStatus">جاري الفحص...</span></div>
+      <div class="tech-row"><span class="lbl">آخر تحديث</span><span class="val" id="tcUpdate">—</span></div>
+      <div class="tech-row"><span class="lbl">عدد المستندات</span><span class="val" id="tcDocs">—</span></div>
+      <div class="tech-sep"></div>
+      <div class="tech-row"><span class="lbl">الإصدار</span><span class="val">v2028</span></div>
+      <div class="tech-tags">
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">Firebase SDK 10</span>
+        <span class="tech-tag">PWA Ready</span>
+      </div>
+    </div>
+    <div class="tech-footer">© مكتب المقاول عمر طلال · جميع الحقوق محفوظة</div>
   </div>
 </div>
 
@@ -312,6 +329,7 @@ tr:hover td{background:var(--sf2)}
 
 <script>
 const KEY='omar_talal_db_v1';
+const USERS='ota_users';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -366,7 +384,7 @@ const fbRef = fbdb.ref('accounting');
 const chatRef = fbdb.ref('chat');
 
 let DB = {},canSave=true,fbReady=false;
-const rows=k=>k.split('.').reduce((o,p)=>o[p],DB);
+const rows=k=>k.split('.').reduce((o,p)=>o?.[p],DB);
 function setRows(k,v){const[a,b]=k.split('.');b?DB[a][b]=v:DB[a]=v}
 function normalize(d){
  DB=Object.assign({},d);
@@ -386,20 +404,40 @@ function save(){
  },300);
 }
 
-/* ===== التبديل بين الدخول والرئيسية ===== */
-function updateLoginFooter(){
- const totalDocs=Object.keys(S).reduce((n,k)=>n+(rows(k)?.length||0),0);
- const lf=$('#lfDocs');if(lf)lf.textContent=totalDocs?totalDocs+' مستند':'0 مستند';
- const lu=$('#lfUpdate');
+/* ===== معلومات التقنية أسفل شاشة الدخول ===== */
+function updateTechCard(){
+ // التخزين
+ const st=$('#tcStore'); if(st) st.textContent='Firebase Realtime';
+ // الحالة
+ const sc=$('#tcStatus');
+ if(sc){
+  if(fbReady){
+   sc.textContent='متصل ✓';
+   sc.className='val ok';
+  }else{
+   sc.textContent='محلي';
+   sc.className='val warn';
+  }
+ }
+ // آخر تحديث
+ const lu=$('#tcUpdate');
  if(lu){
   const last=localStorage.getItem('ota_last_update')||'—';
   lu.textContent=last;
  }
+ // عدد المستندات
+ const ld=$('#tcDocs');
+ if(ld){
+  const total=Object.keys(S).reduce((n,k)=>n+(rows(k)?.length||0),0);
+  ld.textContent=total?total+' مستند':'0';
+ }
 }
+
+/* ===== التبديل بين الدخول والرئيسية ===== */
 function showLogin(){
  $('#loginScreen').hidden=false;
  $('#mainTop').hidden=true;$('#qrBar').hidden=true;$('#app').hidden=true;$('#mainFooter').hidden=true;$('#progInfo').hidden=true;
- updateLoginFooter();
+ updateTechCard();
 }
 function showMain(){
  $('#loginScreen').hidden=true;
@@ -408,20 +446,46 @@ function showMain(){
  refreshNotifs();
  $('#progInfo').innerHTML='<b>OTA</b> — مكتب المقاول عمر طلال · إدارة الحسابات والمشاريع · 2028';
 }
+
+/* ===== تسجيل الدخول (مُصحَّح) ===== */
+function users(){try{return JSON.parse(localStorage.getItem(USERS)||'[]')}catch(e){return[]}}
+function hash(t){return [...t].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,7)}
+
 function doLogin(ev){
  ev.preventDefault();
- const{user,pass}=Object.fromEntries(new FormData(ev.target));
- const name=user.trim().toLowerCase();
- const err=$('#loginErr');err.textContent='';
- if(!(name==='user'&&pass==='user')&&!users().some(u=>u.name===name&&u.pass===hash(pass))){
-  err.textContent='اسم المستخدم أو كلمة المرور غير صحيحة';
+ const form=ev.target;
+ const userEl=form.querySelector('input[name=user]');
+ const passEl=form.querySelector('input[name=pass]');
+ const name=(userEl.value||'').trim().toLowerCase();
+ const pass=passEl.value||'';
+ const err=$('#loginErr'); err.textContent='';
+
+ // 1) الحساب الافتراضي user/user — يُقبل دائماً فوراً
+ if(name==='user' && pass==='user'){
+  sessionStorage.setItem('ota_user',name);
+  chatUser=name;
+  form.reset();
+  showMain();
+  initChat();
   return;
  }
- sessionStorage.setItem('ota_user',name);
- chatUser=name;
- $('#loginScreen').querySelector('form').reset();
- showMain();
+
+ // 2) المستخدمون الإضافيون من localStorage
+ try{
+  const list=users();
+  if(list.some(u=>u.name===name && u.pass===hash(pass))){
+   sessionStorage.setItem('ota_user',name);
+   chatUser=name;
+   form.reset();
+   showMain();
+   initChat();
+   return;
+  }
+ }catch(e){}
+
+ err.textContent='اسم المستخدم أو كلمة المرور غير صحيحة';
 }
+
 function logout(){
  sessionStorage.removeItem('ota_user');
  page='home';editing=null;query='';filters={};
@@ -429,6 +493,7 @@ function logout(){
  document.querySelector('.notif-panel')?.remove();
  showLogin();
 }
+
 function startApp(){
  const inside=!!sessionStorage.getItem('ota_user');
  if(inside){showMain();initChat();}else{showLogin();}
@@ -451,14 +516,13 @@ function initFirebase(){
   }
   fbReady=true;
   localStorage.setItem('ota_last_update',new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}));
-  updateLoginFooter();
+  updateTechCard();
   startApp();
  }).catch(err=>{
   console.error(err);
   try{normalize(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){normalize({})}
   fbReady=true;canSave=true;
-  updateLoginFooter();
-  alert('تعذر الاتصال بقاعدة البيانات. وضع محلي.');
+  updateTechCard();
   startApp();
  });
 }
@@ -830,7 +894,7 @@ function render(){
  }
  attachAC();
  refreshNotifs();
- if(sessionStorage.getItem('ota_user'))localStorage.setItem('ota_last_update',new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}));
+ localStorage.setItem('ota_last_update',new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}));
 }
 function go(k){closePay();page=k;editing=null;query='';filters={};empFilter='';render();scrollTo(0,0)}
 function edit(k,id){editing=id;render();scrollTo(0,0)}
@@ -990,9 +1054,6 @@ const archive=()=>'<h3 style="margin:20px 0 8px;font-size:17px;font-weight:700">
  [...DB.vouchers].reverse().map(v=>[esc((v.createdAt||'').slice(0,10)),esc(v.description),money(v.amount),esc(v.recipient),esc(v.invoiceNo),
  v.hasPhoto?`<button class="edit" onclick="showPhoto('${esc(v.id)}')">عرض</button>`:`<label class="pick">إرفاق<input type="file" accept="image/*" hidden onchange="attach('${esc(v.id)}',this)"></label>`]));
 
-const USERS='ota_users';
-const users=()=>JSON.parse(localStorage.getItem(USERS)||'[]');
-const hash=t=>[...t].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,7);
 const setUsers=a=>{localStorage.setItem(USERS,JSON.stringify(a));render()};
 function addUser(ev){
  ev.preventDefault();
@@ -1018,7 +1079,7 @@ const settingsView=()=>header('الإعدادات')
  +table(['المستخدمين',''],[[ 'user','دخول عام'],...users().map((u,i)=>[esc(u.name),`<button class="del" onclick="delUser(${i})">حذف</button>`])])
  +`<div class="item-form" style="margin-top:16px"><button class="primary" onclick="backup()">حفظ نسخة</button> <button class="del" onclick="factoryReset()">إعادة ضبط</button></div>`;
 
-const EN=Object.fromEntries(`بحث=Search|تقرير=Report|عرض=View|عمل جديد=New job|النسب المتبقية=Remaining|المشاريع=Projects|صكوك الشركات=Company Checks|المتابعة=Follow-up|الموظفين=Employees|المالية=Finance|السكرتارية=Secretariat|المستودعات=Warehouses|الاستعلام=Inquiry|المطبخ=Kitchen|الحسابات الختامية=Final Accounts|الإعدادات=Settings|تصدير=Export|استيراد=Import|عملية دفع=Payment|دخول=Log in|اسم المستخدم=Username|كلمة المرور=Password|برنامج محاسبة=Accounting Program|خاص بمكتب المقاول عمر طلال=Omar Talal Contracting Office|نظام إدارة الحسابات والمشاريع=Accounts & Projects Management|التخزين=Storage|آخر تحديث=Last update|عدد المستندات=Documents`.split('|').map(x=>x.split('=')));
+const EN=Object.fromEntries(`بحث=Search|تقرير=Report|عرض=View|عمل جديد=New job|النسب المتبقية=Remaining|المشاريع=Projects|صكوك الشركات=Company Checks|المتابعة=Follow-up|الموظفين=Employees|المالية=Finance|السكرتارية=Secretariat|المستودعات=Warehouses|الاستعلام=Inquiry|المطبخ=Kitchen|الحسابات الختامية=Final Accounts|الإعدادات=Settings|تصدير=Export|استيراد=Import|عملية دفع=Payment|دخول=Log in|اسم المستخدم=Username|كلمة المرور=Password|برنامج محاسبة=Accounting Program|خاص بمكتب المقاول عمر طلال=Omar Talal Contracting Office|نظام إدارة الحسابات والمشاريع=Accounts & Projects Management|التخزين السحابي=Cloud Storage|حالة الاتصال=Connection|آخر تحديث=Last update|عدد المستندات=Documents|الإصدار=Version`.split('|').map(x=>x.split('=')));
 const T=t=>EN[t]||t;
 function translate(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);

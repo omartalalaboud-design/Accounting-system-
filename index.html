@@ -51,12 +51,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 .login-form button:active{opacity:.85}
 .login-error{font-size:11px;color:var(--ios-red);text-align:center;min-height:14px;font-weight:600}
 
-/* معلومات بسيطة رمادية أسفل صفحة الدخول */
 .login-tech{width:100%;max-width:300px;margin-top:auto;padding-top:16px}
 .tech-mini{font-size:10px;color:#9ca3af;text-align:center;line-height:1.9;font-weight:500}
 .tech-mini b{color:#6b7280;font-weight:600}
 
-/* ===== شريط التقرير ===== */
 .quick-report-bar{width:calc(100% - 24px);max-width:900px;display:flex;align-items:center;gap:6px;background:var(--sf);border-radius:14px;padding:6px 10px;margin:0 auto 10px;box-shadow:var(--sh)}
 .quick-report-bar label{font-size:11px;font-weight:600;color:var(--tx3);white-space:nowrap}
 .quick-report-bar select{flex:1;min-width:0;padding:6px 10px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:var(--sf3);color:var(--tx);font-family:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='5' viewBox='0 0 10 6'><path d='M0 0l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='1.5' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:left 8px center;padding-left:22px;height:32px}
@@ -99,7 +97,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 
 .empty{background:var(--sf);border-radius:var(--rl);padding:32px 24px;text-align:center;color:var(--tx3);font-size:14px;box-shadow:var(--sh);margin-top:10px}
 
-/* ===== شبكة البطاقات (البديل عن الجداول) ===== */
+/* ===== شبكة البطاقات ===== */
 .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
 .item-card{background:var(--sf);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);border-top:3px solid var(--navy);display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s}
 .item-card:hover{box-shadow:var(--shl)}
@@ -108,7 +106,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 .ic-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .ic-lbl{color:var(--tx3);font-weight:600;font-size:10.5px;white-space:nowrap}
 .ic-val{color:var(--tx);font-weight:600;text-align:left;word-break:break-word}
-.ic-foot{display:flex;gap:5px;justify-content:flex-end;margin-top:4px;padding-top:6px;border-top:.5px solid var(--sep)}
+.ic-foot{display:flex;gap:5px;justify-content:flex-end;margin-top:4px;padding-top:6px;border-top:.5px solid var(--sep);flex-wrap:wrap}
 .ic-auto{font-size:10px;color:var(--tx3);font-weight:600;padding:3px 8px;background:var(--sf3);border-radius:6px}
 
 .search-panel{background:var(--sf);border-radius:14px;padding:6px;box-shadow:var(--sh);margin:0 0 12px}
@@ -152,7 +150,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 .sec-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .sec-actions .secondary,.sec-actions .print-btn{margin:0!important}
 
-/* ===== عمل جديد ===== */
+/* ===== صورة صك الشركة ===== */
+.cp-photo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px;padding:10px;background:var(--sf3);border-radius:var(--rs)}
+.cp-upload-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:var(--navy);color:#fff;border-radius:var(--rs);font-size:12.5px;font-weight:700;cursor:pointer;border:none;font-family:inherit}
+.cp-upload-btn:active{opacity:.8}
+.cp-preview{max-height:130px;border-radius:8px;border:1px solid var(--bd2);box-shadow:var(--sh)}
+.cp-hint{font-size:11px;color:var(--ios-green);font-weight:600;margin-top:4px}
+
 .work-grid-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .work-tile{background:var(--sf3);border-radius:var(--rs);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .work-tile label{font-size:11px;font-weight:600;color:var(--tx3)}
@@ -224,7 +228,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Cairo","Segoe U
 
 @media print{
  body{background:#fff;padding:0}
- .top,.quick-report-bar,.page-footer,.program-info,.back-btn,.print-btn,.secondary,.edit,.del,.menu,.finance-tabs,.search-panel,.filter,.chat-panel,.notif-panel,.login-screen,.form-toggle,.sec-actions,.sort-bar,.ic-foot{display:none!important}
+ .top,.quick-report-bar,.page-footer,.program-info,.back-btn,.print-btn,.secondary,.edit,.del,.menu,.finance-tabs,.search-panel,.filter,.chat-panel,.notif-panel,.login-screen,.form-toggle,.sec-actions,.sort-bar,.ic-foot,.cp-photo-box{display:none!important}
  #app{max-width:100%;padding:0}
  .view-header{padding:8px 0;justify-content:flex-start}
  .view-header h2{font-size:18px;border-bottom:2px solid #000;padding-bottom:4px}
@@ -320,7 +324,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=v=>Number(v)||0;
 const money=v=>num(v).toLocaleString('en-US',{maximumFractionDigits:2})+' '+(DB.settings?.currency||'د.ع');
 const today=()=>new Date().toLocaleDateString('en-CA');
-const TYPES=['بناء','سيراميك','صبغ','كهرباء','سباكة','تكييف','نجارة','حدادة','بلاط','عزل','تجارة','أخرى'];
+const TYPES=['بناء','سيراميك','صبغ','كهرباء','سباكة','تكييف','نجارة','حدادة','بلاط','عزل','تجارة','أخرى','Gypsum Master','جبسم بورد'];
 const JOB_CATS=['عمال','خلفات','محاسبين','فورمان','مسؤولين بناية','طباخين','سائقين'];
 const EMP_INITIALS={'عمال':'ع','خلفات':'خ','محاسبين':'م','فورمان':'ف','مسؤولين بناية':'ب','طباخين':'ط','سائقين':'س'};
 const projects=()=>DB.projects.map(p=>p.name);
@@ -336,7 +340,26 @@ const F=(s,opt={})=>s.split('|').map(x=>{const[k,l,t='']=x.split(':');return{k,l
 const store=F('name:المادة:*|quantity:الكمية:n|unitPrice:سعر المفرد:n|minOrder:الحد الأدنى:n|paid:المدفوع للشراء:n');
 const S={
  projects:['المشاريع',F('name:اسم المشروع:*|status:الحالة|location:الموقع|budget:الميزانية:n|notes:ملاحظات',{status:['قيد التنفيذ','متأخر','متوقف','مكتمل']})],
- company_payments:['صكوك الشركات',F('project:المشروع|company:الشركة:*|workType:نوع العمل|building:البناية|floor:الطابق:n|area:المساحة:n|pricePerMeter:سعر المتر:n|completionPercent:المنجز %:n|paid:المدفوع:n|engineer:المهندس|notes:ملاحظات',{project:projects,workType:TYPES})],
+
+ /* ===== صكوك الشركات (حسب الوثيقة) ===== */
+ company_payments:['صكوك الشركات',F(
+  'company:الشركة / الجهة:*' +
+  '|contractNo:رقم الصك / العقد' +
+  '|date:التاريخ:d' +
+  '|project:المشروع' +
+  '|building:البناية' +
+  '|floor:الطابق' +
+  '|workType:نوع العمل' +
+  '|area:المساحة m²:n' +
+  '|completionPercent:نسبة الإنجاز %:n' +
+  '|pricePerMeter:سعر المتر:n' +
+  '|totalCost:إجمالي الأعمال:n' +
+  '|paid:المبلغ المحصل (إيراد الصندوق):n*' +
+  '|engineer:مدير المشروع / المهندس' +
+  '|receiver:المستلم' +
+  '|notes:البيان / ملاحظات'
+ )],
+
  employees:['الموظفين',F('name:الاسم:*|workType:نوع العمل|category:الفئة|site:الموقع|dailyWage:اليومية:n|advances:رصيد السلف:n|rating:التقييم من 5:n|phone:الهاتف|nationality:الجنسية|otherCosts:تكاليف أخرى:n',{workType:TYPES,category:JOB_CATS})],
  advances:['السلف',F('employee:الموظف:*|amount:المبلغ:n*|date:التاريخ:d|notes:ملاحظات',{employee:staff})],
  followup:['المتابعة',F('task:المهمة:*|status:الحالة|progress:الإنجاز %:n|due:موعد التسليم:d',{status:['قيد التنفيذ','متأخر','مكتمل']})],
@@ -433,7 +456,7 @@ function doLogin(ev){
 }
 function logout(){
  sessionStorage.removeItem('ota_user');
- page='home';editing=null;query='';filters={};
+ page='home';editing=null;query='';filters={};cpPending=null;
  document.querySelector('.chat-panel')?.remove();chatOpen=false;
  document.querySelector('.notif-panel')?.remove();
  showLogin();
@@ -470,7 +493,12 @@ const isStock=k=>k==='kitchen'||k.startsWith('warehouses');
 const LINKS={
  advances:r=>[['صرف',r.amount,'سلف الموظفين','سلفة: '+r.employee]],
  vouchers:r=>[['صرف',r.amount,r.account,'عملية دفع: '+r.description]],
- company_payments:r=>[['صرف',r.paid,'أجور المقاولين','دفعة شركة: '+r.company]],
+ /* المبلغ المحصل من صك الشركة = إيراد للصندوق */
+ company_payments:r=>{
+   const amt=num(r.paid);
+   if(amt<=0)return [];
+   return [['إيراد',amt,'إيرادات المشاريع','صك شركة: '+(r.company||'')+(r.contractNo?' #'+r.contractNo:'')]];
+ },
  kitchen:r=>[['صرف',r.cost,'المطبخ','شراء للمطبخ: '+r.name]],
  'finance.loans':r=>[['إيراد',r.amount,'القروض','قرض: '+r.lender],['صرف',r.paid,'القروض','تسديد قرض: '+r.lender]],
  'finance.advance_payments':r=>[['صرف',r.amount,'دفعات مقدمة','دفعة مقدمة: '+r.beneficiary]],
@@ -534,9 +562,11 @@ function acSuggest(k,q){
  const set=new Set();(acHist()[k]||[]).forEach(v=>set.add(v));
  if(k==='project')projects().forEach(v=>v&&set.add(v));
  if(k==='company')DB.company_payments.map(r=>r.company).forEach(v=>v&&set.add(v));
+ if(k==='workType')TYPES.forEach(v=>set.add(v));
  if(k==='employee')staff().forEach(v=>v&&set.add(v));
  if(k==='recipient')DB.vouchers.map(r=>r.recipient).forEach(v=>v&&set.add(v));
  if(k==='engineer')[...DB.works,...DB.company_payments].map(r=>r.engineer).forEach(v=>v&&set.add(v));
+ if(k==='receiver')DB.company_payments.map(r=>r.receiver).forEach(v=>v&&set.add(v));
  if(k==='beneficiary')DB.finance.advance_payments.map(r=>r.beneficiary).forEach(v=>v&&set.add(v));
  if(k==='location')DB.works.map(r=>r.location).forEach(v=>v&&set.add(v));
  if(k==='lender')DB.finance.loans.map(r=>r.lender).forEach(v=>v&&set.add(v));
@@ -633,12 +663,12 @@ function sendChat(ev){
 
 let page='home',editing=null,query='',filters={};
 let empFilter='',projectSort='oldest';
+let cpPending=null;
 const cards=a=>`<div class="summary-grid">${a.map(([l,v])=>`<div class="summary-card"><div class="summary-label">${l}</div><div class="summary-value">${v}</div></div>`).join('')}</div>`;
 const table=(head,body)=>body.length?`<div class="table-wrap" style="background:var(--sf);border-radius:var(--rl);box-shadow:var(--sh);overflow:hidden;margin-top:10px"><table style="width:100%;border-collapse:collapse"><tr>${head.map(h=>`<th style="background:var(--sf);color:var(--tx3);padding:12px;text-align:start;font-size:11px;border-bottom:.5px solid var(--sep);text-transform:uppercase">${h}</th>`).join('')}</tr>${body.map(r=>`<tr>${r.map(c=>`<td style="padding:12px;border-bottom:.5px solid var(--sep);font-size:13px">${c}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="empty">لا توجد سجلات بعد</div>';
 const total=(a,k)=>a.reduce((s,r)=>s+num(r[k]),0);
 const flow=(k,plus)=>rows(k).reduce((s,r)=>s+(r.opType===plus?1:-1)*num(r.amount),0);
 
-/* ===== شبكة البطاقات (list بديل) ===== */
 const MONEY_RE=/amount|budget|Wage|Price|paid|penalty|cost$|otherCosts|^advances$|pricePerMeter/;
 function cardFromRow(k,r,fs){
  const titleKey=TITLE_OVERRIDE[k]||fs[0].k;
@@ -650,12 +680,22 @@ function cardFromRow(k,r,fs){
   const isMoney=f.money||MONEY_RE.test(f.k);
   const val=isMoney?money(raw):(raw??'');
   if(val===''||val===null||val===undefined)return '';
-  if(isMoney&&num(raw)===0)return '';
+  if(isMoney&&num(raw)===0&&['totalCost','pricePerMeter','actualAmount'].includes(f.k))return '';
   return `<div class="ic-row"><span class="ic-lbl">${esc(f.l)}</span><span class="ic-val">${esc(String(val))}</span></div>`;
  }).filter(Boolean).join('');
- const actions=k==='finance.cash'&&r.ref
-  ? '<span class="ic-auto">قيد تلقائي</span>'
-  : `<button class="edit" onclick="edit('${k}','${esc(r.id)}')">تعديل</button><button class="del" onclick="remove('${k}','${esc(r.id)}')">حذف</button>`;
+ let actions;
+ if(k==='finance.cash'&&r.ref){
+  actions='<span class="ic-auto">قيد تلقائي</span>';
+ }else if(k==='company_payments'){
+  const picBtn=r.hasPhoto
+   ? `<button class="edit" style="background:var(--navy)" onclick="showPhoto('${esc(r.id)}')">🖼 الصورة</button>`
+   : `<label class="pick" style="margin:0;background:var(--navy);color:#fff">📷 صورة<input type="file" accept="image/*" hidden onchange="attachCP('${esc(r.id)}',this)"></label>`;
+  actions=picBtn
+   +`<button class="edit" onclick="edit('${k}','${esc(r.id)}')">تعديل</button>`
+   +`<button class="del" onclick="remove('${k}','${esc(r.id)}')">حذف</button>`;
+ }else{
+  actions=`<button class="edit" onclick="edit('${k}','${esc(r.id)}')">تعديل</button><button class="del" onclick="remove('${k}','${esc(r.id)}')">حذف</button>`;
+ }
  return `<div class="item-card">
    <div class="ic-head">${esc(String(title))||'—'}</div>
    ${bodyHtml?`<div class="ic-body">${bodyHtml}</div>`:''}
@@ -664,7 +704,7 @@ function cardFromRow(k,r,fs){
 }
 function list(k){
  const fs=[...S[k][1]];
- if(k==='company_payments')fs.push({k:'totalCost',l:'الكلفة',money:1},{k:'actualAmount',l:'الفعلي',money:1},{k:'remainingPercent',l:'المتبقي %'});
+ if(k==='company_payments')fs.push({k:'actualAmount',l:'قيمة الإنجاز',money:1},{k:'remainingPercent',l:'المتبقي %'});
  if(k==='works')fs.push({k:'value',l:'قيمة العمل',money:1},{k:'late',l:'أيام التأخير'},{k:'fine',l:'الغرامة',money:1});
  let data=rows(k).map(r=>k==='works'?{...r,...workCalc(r)}:r)
   .filter(r=>!query||Object.values(r).join(' ').includes(query))
@@ -675,9 +715,14 @@ function list(k){
 }
 function summary(k){
  const a=rows(k);
+ if(k==='company_payments')return cards([
+  ['عدد الصكوك',a.length],
+  ['إجمالي الأعمال',money(a.reduce((s,r)=>s+num(r.totalCost),0))],
+  ['إجمالي المحصل (إيراد)',money(a.reduce((s,r)=>s+num(r.paid),0))]
+ ]);
  if(k==='works')return cards([['إجمالي قيمة الأعمال',money(a.reduce((t,r)=>t+workCalc(r).value,0))],['إجمالي الغرامات',money(a.reduce((t,r)=>t+workCalc(r).fine,0))]]);
  if(k==='finance.cash')return cards([['رصيد الصندوق',money(flow(k,'إيراد'))]]);
- if(k==='finance.bank')return cards([['رصيد المصرف',money(flow(k,'إيداع'))]]);
+ if(k==='finance.bank')return cards([['رصيد المصارف',money(flow(k,'إيداع'))]]);
  if(k==='finance.loans')return cards([['المتبقي من القروض',money(total(a,'amount')-total(a,'paid'))]]);
  if(k.startsWith('warehouses'))return cards([['قيمة المخزون',money(a.reduce((s,r)=>s+num(r.quantity)*num(r.unitPrice),0))]]);
  return '';
@@ -712,7 +757,26 @@ function search(ev){
  ev.preventDefault();const q=Object.fromEntries(new FormData(ev.target));
  go('company_payments');filters=q;$('#list').innerHTML=list(page);
 }
-function toggleForm(id){const el=document.getElementById(id);if(el)el.hidden=!el.hidden;}
+function toggleForm(id){
+ const el=document.getElementById(id);
+ if(el){
+  if(el.hidden){cpPending=null;const p=$('#cpPreview');if(p){p.hidden=true;p.src='';}}
+  el.hidden=!el.hidden;
+ }
+}
+
+/* صورة صك الشركة */
+async function cpPickPhoto(input){
+ try{
+  cpPending=await shrink(input.files[0]);
+  const prev=$('#cpPreview');
+  if(prev){prev.src=cpPending;prev.hidden=false;}
+ }catch(e){alert('تعذر قراءة الصورة')}
+}
+async function attachCP(id,input){
+ try{await storePhoto(id,await shrink(input.files[0]),'company_payments');}
+ catch(e){alert('تعذر قراءة الصورة')}
+}
 
 function empGridHtml(){
  const counts={};JOB_CATS.forEach(c=>counts[c]=0);
@@ -782,7 +846,19 @@ function renderSection(k){
  const title=g==='finance'?'المالية':g==='warehouses'?'المستودعات':S[k][0];
  const tabs=sub?`<div class="finance-tabs">${Object.keys(S).filter(x=>x.startsWith(g+'.')).map(x=>`<button class="${x===k?'active':''}" data-color="${g==='finance'?'green':'purple'}" onclick="go('${x}')">${S[x][0]}</button>`).join('')}</div>`:'';
  const editingRow=rows(k).find(r=>r.id===editing);
- const formHtml=form(k,editingRow);
+ let formHtml=form(k,editingRow);
+ if(k==='company_payments'){
+  formHtml=`<form class="item-form" onsubmit="submitRow(event,'company_payments')">
+    <div class="form-grid">${S[k][1].map(f=>field(f,editingRow?.[f.k])).join('')}</div>
+    <div class="cp-photo-box">
+      <label class="cp-upload-btn">📷 رفع صورة الصك (كاميرا)<input type="file" accept="image/*" capture="environment" hidden onchange="cpPickPhoto(this)"></label>
+      <label class="cp-upload-btn">🖼 اختيار من المعرض<input type="file" accept="image/*" hidden onchange="cpPickPhoto(this)"></label>
+      <img id="cpPreview" class="cp-preview" alt="" ${cpPending||editingRow?.hasPhoto?'':'hidden'} ${cpPending?`src="${cpPending}"`:''}>
+      <div class="cp-hint">المبلغ المحصل يُسجّل تلقائياً كإيراد للصندوق (إيرادات المشاريع)</div>
+    </div>
+    <button class="primary">${editingRow?'حفظ التعديل':'إضافة صك'}</button>
+  </form>`;
+ }
  return header(title)+tabs+summary(k)
   + `<input class="filter" placeholder="بحث في هذا القسم" value="${esc(query)}" oninput="query=this.value;filters={};$('#list').innerHTML=list('${k}')">`
   + `<div id="list">${list(k)}</div>`
@@ -830,10 +906,21 @@ function render(){
  refreshNotifs();
  localStorage.setItem('ota_last_update',new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}));
  updateTechCard();
+ 
+ /* تحميل صورة الصك عند التعديل */
+ if(page==='company_payments'&&editing){
+  const er=rows('company_payments').find(x=>x.id===editing);
+  if(er&&er.hasPhoto&&!cpPending){
+   photo('readonly',p=>p.get(er.id)).then(img=>{
+    const prev=$('#cpPreview');
+    if(prev&&img){prev.src=img;prev.hidden=false;}
+   });
+  }
+ }
 }
-function go(k){closePay();page=k;editing=null;query='';filters={};empFilter='';render();scrollTo(0,0)}
+function go(k){closePay();page=k;editing=null;query='';filters={};empFilter='';cpPending=null;render();scrollTo(0,0)}
 function edit(k,id){
- editing=id;render();
+ editing=id;cpPending=null;render();
  setTimeout(()=>{
   const fwId=(k==='kitchen_plan'||k==='kitchen')?'form_'+k:'formWrap';
   const fw=document.getElementById(fwId);
@@ -855,14 +942,20 @@ function submitRow(ev,k){
  if(old&&apply)effect(k,old,-1);
  if(k==='advances'&&apply)r.empId=DB.employees.find(e=>e.name===r.employee)?.id;
  if(k==='company_payments'){
-  r.totalCost=r.area*r.pricePerMeter;r.actualAmount=r.totalCost*r.completionPercent/100;r.remainingPercent=Math.max(0,100-r.completionPercent);
+  if(!num(r.totalCost)&&num(r.area)&&num(r.pricePerMeter)) r.totalCost=num(r.area)*num(r.pricePerMeter);
+  r.actualAmount=num(r.totalCost)*num(r.completionPercent)/100;
+  r.remainingPercent=Math.max(0,100-num(r.completionPercent));
  }
  if(old&&k==='projects')[DB.works,DB.company_payments,DB.finance.advance_payments].forEach(a=>a.forEach(x=>{if(x.project===old.name)x.project=r.name}));
  if(old&&k==='employees')DB.advances.forEach(x=>{if(x.empId===r.id)x.employee=r.name});
  setRows(k,old?rows(k).map(x=>x.id===r.id?r:x):[...rows(k),r]);
  if(apply)effect(k,r,1);
+ const savedId=r.id;
+ const imgToSave=(k==='company_payments')?cpPending:null;
+ if(k==='company_payments')cpPending=null;
  const wasEdit=!!editing;
  save();editing=null;render();
+ if(imgToSave)storePhoto(savedId,imgToSave,'company_payments');
  if(!wasEdit){
   setTimeout(()=>{
    const fwId=(k==='kitchen_plan'||k==='kitchen')?'form_'+k:'formWrap';
@@ -878,7 +971,7 @@ function remove(k,id){
  else if(linked(k,r))effect(k,r,-1);
  setRows(k,rows(k).filter(x=>x!==r));
  if(editing===id)editing=null;
- if(k==='vouchers')photo('readwrite',p=>p.delete(id));
+ if(k==='vouchers'||k==='company_payments')photo('readwrite',p=>p.delete(id));
  save();render();
 }
 
@@ -1023,15 +1116,19 @@ async function pickPhoto(input){
  try{pending=await shrink(input.files[0]);$('#preview').src=pending;$('#preview').hidden=false}
  catch(e){alert('تعذر قراءة الصورة')}
 }
-async function storePhoto(id,img){
- try{await photo('readwrite',p=>p.put(img,id));DB.vouchers.find(v=>v.id===id).hasPhoto=true;save();render();}
- catch(e){alert('تعذر حفظ الصورة')}
+async function storePhoto(id,img,k='vouchers'){
+ try{
+  await photo('readwrite',p=>p.put(img,id));
+  const target = (k&&rows(k)) ? rows(k).find(v=>v.id===id) : [...DB.vouchers,...DB.company_payments].find(v=>v.id===id);
+  if(target)target.hasPhoto=true;
+  save();render();
+ }catch(e){alert('تعذر حفظ الصورة')}
 }
-async function attach(id,input){try{await storePhoto(id,await shrink(input.files[0]))}catch(e){alert('تعذر قراءة الصورة')}}
+async function attach(id,input){try{await storePhoto(id,await shrink(input.files[0]),'vouchers')}catch(e){alert('تعذر قراءة الصورة')}}
 function saveVoucher(ev){
  const n=DB.vouchers.length,img=pending;
  submitRow(ev,'vouchers');
- if(DB.vouchers.length>n){closePay();if(img)storePhoto(DB.vouchers[n].id,img)}
+ if(DB.vouchers.length>n){closePay();if(img)storePhoto(DB.vouchers[n].id,img,'vouchers')}
 }
 async function showPhoto(id){
  const img=await photo('readonly',p=>p.get(id));
